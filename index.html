@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Süße Lüge: Fakten über Zucker</title>
+    <!-- Lade Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lade Three.js für die 3D-Hintergrundanimation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        /* Grundlegende Stile für ein dunkles, modernes Design */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Stellt sicher, dass der Canvas den gesamten Hintergrund bedeckt */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        /* Stile für den Inhalt, damit er über dem Canvas liegt */
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+        /* Benutzerdefinierte Scrollbar-Stil (optional, für Ästhetik) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #e53e3e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f56565; }
+
+        /* Stil für die Trennlinien */
+        .separator-line {
+            height: 2px;
+            background-color: #e53e3e; /* Kräftiges Rot */
+            width: 50%; /* Halbe Breite */
+            margin: 4rem auto;
+            border-radius: 9999px;
+            opacity: 0.5;
+        }
+
+        /* Hover-Effekt für Akkordeon-Karten */
+        .accordion-button {
+            cursor: pointer;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .accordion-button:hover {
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+        /* Stil für das Akkordeon-Icon */
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .rotate-45 {
+            transform: rotate(45deg);
+        }
+        /* Verstecke den Inhalt initial */
+        .accordion-content {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .accordion-content.active {
+            max-height: 1000px; /* Groß genug für den Inhalt */
+            border-top: 2px solid rgba(229, 62, 62, 0.5);
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D Canvas für die Hintergrundanimation (Zuckerkristalle) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Inhaltsebene (liegt über dem 3D-Hintergrund) -->
+    <div class="content-layer">
+
+        <!-- Sektion 1: Hero Section -->
+        <section id="hero" class="h-screen flex flex-col justify-center items-center text-center p-6 bg-black bg-opacity-50">
+            <h1 class="text-6xl sm:text-7xl md:text-8xl font-extrabold mb-8 uppercase tracking-tighter">
+                Die <span class="text-red-500">Süße Lüge</span>
+            </h1>
+            <p class="text-xl sm:text-2xl max-w-3xl mb-12 text-gray-300">
+                Ein Blick hinter den Vorhang: Entdecken Sie die wahren Unterschiede, Wirkungen und Nebenwirkungen verschiedener Zuckerarten – von der Geschichte bis zur Biochemie.
+            </p>
+            <button onclick="document.getElementById('geschichte').scrollIntoView({ behavior: 'smooth' });"
+                class="bg-red-600 hover:bg-red-500 text-white font-bold py-4 px-10 rounded-full shadow-lg transition duration-300 transform hover:scale-105 border-2 border-red-600 hover:border-red-400">
+                Fakten entdecken
+            </button>
+        </section>
+
+        <div class="separator-line"></div>
+
+        <!-- Sektion 2: Geschichte im Detail -->
+        <section id="geschichte" class="py-20 px-6 max-w-6xl mx-auto bg-black bg-opacity-70 rounded-xl">
+            <h2 class="text-5xl font-bold mb-12 text-center text-red-500">
+                Die Geschichte: Vom Luxusgut zur Massenware
+            </h2>
+            <div class="space-y-10 text-lg">
+                <div class="p-6 bg-gray-900 rounded-lg border-l-4 border-red-600">
+                    <h3 class="text-3xl font-semibold mb-3 text-red-400">Das goldene Zeitalter (Vor 16. Jhd.)</h3>
+                    <p class="text-gray-300">
+                        Süße war **rar und kostbar**, gewonnen aus Honig, Ahornsirup oder wilden Beeren. Sie war ein Geschenk der Natur, diente als Medizin bei Ritualen und war ein klares Zeichen von Wohlstand. Es herrschte ein respektvoller Umgang mit dem seltenen Gut.
+                    </p>
+                </div>
+                <div class="p-6 bg-gray-900 rounded-lg border-l-4 border-red-600">
+                    <h3 class="text-3xl font-semibold mb-3 text-red-400">Der koloniale Aufstieg und die Bitterkeit</h3>
+                    <p class="text-gray-300">
+                        Mit dem Zuckerrohr wurde Zucker ab dem 16. Jahrhundert zum **Treibstoff der kolonialen Weltordnung**. Die riesigen Plantagen in der Karibik, Brasilien und den USA wurden durch die Versklavung von Millionen Menschen ermöglicht. Zucker wurde zur Währung und zur politischen Waffe, während die gesundheitlichen und menschlichen Kosten ignoriert wurden.
+                    </p>
+                </div>
+                <div class="p-6 bg-gray-900 rounded-lg border-l-4 border-red-600">
+                    <h3 class="text-3xl font-semibold mb-3 text-red-400">Die industrielle Leere</h3>
+                    <p class="text-gray-300">
+                        Im 19. Jahrhundert ersetzten Zuckerrüben und Maschinen das Zuckerrohr. **Moderne Raffinierungsmethoden** strippten den Zucker vollständig: Er enthält **keine Vitamine, keine Mineralstoffe, keine Mikronährstoffe**. Er ist pure, leere Energie, die zur Verstoffwechslung Mikronährstoffe des Körpers verbraucht.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator-line"></div>
+
+        <!-- Sektion 3: Zuckerarten und ihre Unterschiede (mit Akkordeon) -->
+        <section id="zuckerarten" class="py-20 px-6 max-w-6xl mx-auto bg-black bg-opacity-70 rounded-xl">
+            <h2 class="text-5xl font-bold mb-12 text-center text-red-500">
+                Zuckerarten: Struktur und Pufferung im Detail
+            </h2>
+            <div class="space-y-4">
+                
+                <!-- Akkordeon 1: Saccharose und HFCS -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Saccharose (Haushaltszucker) vs. HFCS</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            <span class="text-red-400 font-bold">Haushaltszucker (Saccharose):</span> Besteht aus 50% **Glucose** und 50% **Fructose**, die fest miteinander verknüpft sind. Er wird im Darm gespalten, was zu einem schnellen Glucose-Peak und hohem Insulinanstieg führt.
+                        </p>
+                        <p class="text-gray-300">
+                            <span class="text-red-400 font-bold">High Fructose Corn Syrup (HFCS):</span> Industriell gefertigtes Monster, das bis zu **90% ungebundene Fructose** enthalten kann. Da die Moleküle frei vorliegen, ist **kein Spalten mehr nötig**. Sie schießen direkt in Blut und Leber, was zu einer **turboaktiven Resorption** und umgehendem metabolischem Chaos führt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Akkordeon 2: Datteln und Honig -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Datteln und Honig: Die Wirkung des Puffer-Effekts</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="list-disc pl-5 text-gray-300 space-y-3">
+                            <li>
+                                <span class="text-red-400 font-bold">Datteln:</span> Ihr Zucker ist eingebettet in **Ballaststoffe, Polyphenole und Mineralien**. Diese Pufferung verzögert die Glucoseaufnahme und den Fructosetransport in die Leber. Die Folge: <span class="text-green-400">Langsamerer Blutzuckeranstieg</span>, geringeres Risiko für Fettleber und höhere Sättigung.
+                            </li>
+                            <li>
+                                <span class="text-red-400 font-bold">Honig:</span> Besteht aus ca. 43% Fructose und 30% Glucose. Er enthält Enzyme und Antioxidantien, die den enzymatischen Stress **etwas dämpfen**. Dennoch ist die <span class="text-red-500">Insulinantwort nahezu identisch</span> zu normalem Zucker. Bei hoher Dosis ist die positive Wirkung der Mikronährstoffe vernachlässigbar.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Akkordeon 3: Zuckeralkohole (Xylit, Erythrit) -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Zuckeralkohole (Xylit, Erythrit): Die Darmproblematik</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            Chemisch gesehen sind sie Halb-Zucker, Halb-Alkohol. **Erythrit** wird zu 90% ungenutzt ausgeschieden, während **Xylit** teils verstoffwechselt wird. Sie führen zu kaum bis keiner Insulinreaktion und beeinflussen das Leberfett nicht direkt.
+                        </p>
+                        <p class="text-red-500 font-bold">
+                            Die Nebenwirkung: Da sie im Darm von Bakterien fermentiert werden, sind sie gastrointestinal kritisch. Häufige Folgen sind <span class="underline">Blähbauch, Durchfall und Magen-Darm-Grummeln</span> bei Überdosierung.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator-line"></div>
+
+        <!-- Sektion 4: Die Wissenschaft der Verstoffwechselung (mit Akkordeon) -->
+        <section id="wissenschaft" class="py-20 px-6 max-w-6xl mx-auto bg-black bg-opacity-70 rounded-xl">
+            <h2 class="text-5xl font-bold mb-12 text-center text-red-500">
+                Biochemie im Detail: Die Wege von Glucose und Fructose
+            </h2>
+            <div class="space-y-4">
+                
+                <!-- Akkordeon 4: Glucose und Insulinresistenz -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Glucose: Der Energiestoff und die Insulinresistenz</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            **Glucose** ist der Treibstoff Nummer eins. Sie passiert die Blut-Hirn-Schranke und liefert sofort Energie für Gehirn und Muskeln. **Insulin** wirkt als Schlüssel, um Glucose in die Zellen zu transportieren.
+                        </p>
+                        <p class="text-red-500 font-bold">
+                            Insulinresistenz: Wenn ständig zu viel Glucose ankommt, werden die Körperzellen weniger empfindlich gegenüber Insulin. Der Schlüssel passt nicht mehr richtig, der Blutzucker bleibt hoch und die Bauchspeicheldrüse muss noch mehr Insulin ausschütten – ein Teufelskreis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Akkordeon 5: Fructose und Fettleber -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Fructose: Die Abkürzung zur Fettproduktion (Denovolipogenese)</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            **Fructose** wird ausschließlich in der Leber von Fruktokinase verarbeitet. Sie **umgeht metabolische Kontrollpunkte** und wird super schnell in Fette umgewandelt (Denovolipogenese – "Neubildung von Fett"). Diese Fette werden als Triglyzeride gespeichert.
+                        </p>
+                        <p class="text-red-500 font-bold">
+                            Die Leber wird überlastet und verfettet. Dies ist der Grund, warum Fructose, insbesondere aus Säften oder HFCS, oft mit ähnlichen Leberschäden in Verbindung gebracht wird wie übermäßiger Alkoholkonsum (Ethanol).
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Akkordeon 6: GI vs. CGM-Kurven -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Messmethoden: Glykämischer Index (GI) vs. CGM-Kurven</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            <span class="text-red-400 font-bold">Glykämischer Index (GI):</span> Misst, wie schnell ein Kohlenhydrat den Blutzuckerspiegel erhöht. Der GI ist jedoch ein **statistischer Wert**, der oft als veraltet gilt, da er die individuellen Reaktionen und die Kombination mit anderen Nährstoffen nicht berücksichtigt.
+                        </p>
+                        <p class="text-red-500 font-bold">
+                            Moderne Messung (CGM): Kontinuierliche Glukosemessung (**C**ontinuous **G**lucose **M**onitoring) misst in Echtzeit und liefert individuelle **Blutzucker-Kurven**. Diese zeigen viel präziser, wie der Körper auf eine bestimmte Mahlzeit reagiert, und enthüllen, dass der Effekt von Honig und Zucker oft nahezu identisch ist.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator-line"></div>
+
+        <!-- Sektion 5: Die Schattenseite (Sucht, Krankheit, Marketing) mit Akkordeon -->
+        <section id="schattenseite" class="py-20 px-6 max-w-6xl mx-auto bg-black bg-opacity-70 rounded-xl">
+            <h2 class="text-5xl font-bold mb-12 text-center text-red-500">
+                Die Schattenseite: Die wahren Kosten des Konsums
+            </h2>
+            <div class="space-y-4">
+
+                <!-- Akkordeon 7: Zuckersucht -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Zucker ist eine Droge: Die 5 Suchtkriterien</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            In Tierversuchen erfüllt Zucker 5 der 11 offiziellen Kriterien für Suchterkrankungen. Er beeinflusst Dopamin- und Opioidrezeptoren im Gehirn, genau wie Kokain oder Heroin:
+                        </p>
+                        <ul class="list-disc pl-5 text-red-400 space-y-2">
+                            <li>**Kontrollverlust:** Man kann nicht mehr aufhören.</li>
+                            <li>**Cravings:** Extrem starkes Verlangen.</li>
+                            <li>**Risikobereitschaft:** Konsum trotz negativer Konsequenzen.</li>
+                            <li>**Toleranzbildung:** Man braucht immer mehr für den gleichen "Kick".</li>
+                            <li>**Entzugserscheinungen:** Zittern, Nervosität, depressive Muster bei Entzug.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Akkordeon 8: Mikroentzündungen und Mikrobiom -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Mikroentzündungen und der Schaden am Mikrobiom</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-300 mb-4">
+                            Hoher Zuckerkonsum löst im Körper die Aktivierung von **proinflammatorischen Zytokinen** (wie TNF-Alpha und Interleukin 6) aus. Dies führt zu **chronischen Low-Grade-Inflammationen** – leichte, aber ständige Entzündungen.
+                        </p>
+                        <p class="text-red-500 font-bold">
+                            Zudem schädigt eine zucker- und fettreiche Diät das **Darm-Mikrobiom** (Bakteriengleichgewicht). Dies stört die **Darm-Hirn-Achse** und kann neurologische Probleme, Konzentrationsstörungen und Depressionen begünstigen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Akkordeon 9: Schockierende Statistiken -->
+                <div class="bg-gray-900 rounded-lg shadow-lg">
+                    <button class="accordion-button flex justify-between items-center w-full text-left p-6 bg-red-600/20 hover:bg-red-600/30 rounded-lg" onclick="toggleAccordion(this)">
+                        <span class="text-xl sm:text-2xl font-semibold text-white">Die Schock-Fakten: Globale Epidemie und Todesfälle</span>
+                        <span class="accordion-icon text-red-500 text-3xl font-bold transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="list-disc pl-5 text-gray-300 space-y-2">
+                            <li>**Konsum-Level:** Der durchschnittliche US-Konsum liegt bei 22 Teelöffeln Zucker täglich – das sind **50 kg pro Jahr**. Die WHO empfiehlt maximal 5% der Kalorien aus freiem Zucker.</li>
+                            <li>**Fettleber-Risiko:** 25g Fructose täglich können das Risiko für Bauchspeicheldrüsenkrebs um **22%** erhöhen.</li>
+                            <li>**Todesfälle:** Jedes Jahr sterben **185.000 Menschen** weltweit an Krankheiten, die direkt mit dem Konsum von Softdrinks in Verbindung stehen.</li>
+                            <li>**Übergewicht:** Weltweit leiden 2,5 Milliarden Menschen an Übergewicht, davon über **900 Millionen an krankhafter Fettleibigkeit (Adipositas)**.
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator-line"></div>
+
+        <!-- Sektion 6: Fazit und Kontrolle -->
+        <section id="fazit" class="py-20 px-6 max-w-4xl mx-auto text-center bg-black bg-opacity-50">
+            <h2 class="text-5xl font-bold mb-8 text-red-500">
+                Kontrolle zurückgewinnen
+            </h2>
+            <p class="text-xl mb-12 text-gray-300">
+                Es geht nicht darum, Zucker zu verteufeln, sondern **informierte Entscheidungen** zu treffen. Die wahren Unterschiede liegen in der **Struktur, der Kombination und der Dosis**. Der Schlüssel liegt in der Bewusstheit und dem Blick hinter die Marketing-Illusionen.
+            </p>
+            <a href="#hero" class="bg-white text-black hover:bg-red-200 font-bold py-4 px-10 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                Zurück zum Anfang
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-6 text-gray-500 bg-black bg-opacity-90">
+            <p>&copy; 2025 Walerij Reichert | Faktencheck Zucker. Wissen ist Kontrolle.</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript für die 3D-Hintergrundanimation (Three.js) und Akkordeon-Funktionalität -->
+    <script>
+        // Funktion zum Umschalten des Akkordeon-Zustands
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.accordion-icon');
+            
+            // Schließe andere offene Akkordeons (Optional, für Single-Open-Funktionalität)
+            document.querySelectorAll('.accordion-content.active').forEach(activeContent => {
+                if (activeContent !== content) {
+                    activeContent.classList.remove('active');
+                    activeContent.style.maxHeight = 0;
+                    activeContent.previousElementSibling.querySelector('.accordion-icon').textContent = '+';
+                    activeContent.previousElementSibling.querySelector('.accordion-icon').classList.remove('rotate-45');
+                }
+            });
+
+            // Umschalten des aktuellen Akkordeons
+            content.classList.toggle('active');
+            
+            // Passe die Höhe an
+            if (content.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.textContent = '–';
+                icon.classList.add('rotate-45');
+            } else {
+                content.style.maxHeight = 0;
+                icon.textContent = '+';
+                icon.classList.remove('rotate-45');
+            }
+        }
+        
+        // Three.js Code für die 3D-Hintergrundanimation
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0); 
+            camera.position.z = 5;
+
+            // Beleuchtung
+            const ambientLight = new THREE.AmbientLight(0x404040, 5); 
+            scene.add(ambientLight);
+            
+            const pointLightRed = new THREE.PointLight(0xff0000, 15, 100);
+            pointLightRed.position.set(5, 5, 5);
+            scene.add(pointLightRed);
+
+            const pointLightWhite = new THREE.PointLight(0xffffff, 10, 100);
+            pointLightWhite.position.set(-5, -5, -5);
+            scene.add(pointLightWhite);
+
+            // Geometrie und Material 
+            const crystalGeometry = new THREE.IcosahedronGeometry(0.3, 0);
+            const cubeGeometry = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+            
+            // Material mit leichter Transparenz und Reflexion
+            const crystalMaterial = new THREE.MeshPhongMaterial({
+                color: 0xffffff,
+                emissive: 0x444444,
+                specular: 0xffffff,
+                shininess: 100,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const redMaterial = new THREE.MeshPhongMaterial({
+                color: 0xe53e3e,
+                emissive: 0x880000,
+                specular: 0xffffff,
+                shininess: 100,
+                transparent: true,
+                opacity: 0.7
+            });
+
+            const particles = [];
+            const particleCount = 100;
+
+            // Erstellen und Positionieren der Kristalle
+            for (let i = 0; i < particleCount; i++) {
+                let geometry = i % 3 === 0 ? cubeGeometry : crystalGeometry;
+                let material = i % 10 === 0 ? redMaterial : crystalMaterial;
+                
+                const particle = new THREE.Mesh(geometry, material);
+
+                // Zufällige Positionierung im Raum
+                particle.position.set(
+                    (Math.random() - 0.5) * 50,
+                    (Math.random() - 0.5) * 50,
+                    (Math.random() - 0.5) * 50
+                );
+                // Zufällige Skalierung
+                const scale = Math.random() * 0.5 + 0.5;
+                particle.scale.set(scale, scale, scale);
+                
+                // Rotation
+                particle.rotation.x = Math.random() * 2 * Math.PI;
+                particle.rotation.y = Math.random() * 2 * Math.PI;
+
+                scene.add(particle);
+                particles.push(particle);
+            }
+            
+            // Animation Loop
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                const time = Date.now() * 0.0001;
+
+                particles.forEach((particle, index) => {
+                    // Langsame, schwebende Bewegung
+                    particle.rotation.x += 0.001 * (index % 2 === 0 ? 1 : -1);
+                    particle.rotation.y += 0.002 * (index % 3 === 0 ? 1 : -1);
+
+                    // Sanfte Auf- und Abbewegung (Sinuswelle)
+                    particle.position.y += Math.sin(time * 0.5 + index) * 0.005;
+                    particle.position.x += Math.cos(time * 0.5 + index) * 0.005;
+
+                    // Bewegung basierend auf der Kamerarichtung (für den "rieselnden" Effekt)
+                    particle.position.z += 0.01; 
+
+                    // Würfel, die zu weit weg sind, zurücksetzen
+                    if (particle.position.z > camera.position.z + 10) {
+                        particle.position.z = camera.position.z - 40;
+                    }
+                });
+                
+                // Kamera schwenkt leicht für einen immersiven Effekt
+                camera.rotation.z = Math.sin(time * 0.1) * 0.05;
+
+                renderer.render(scene, camera);
+            };
+
+            // Responsivität anpassen
+            const onWindowResize = () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            };
+
+            window.addEventListener('resize', onWindowResize, false);
+
+            // Starte die Animation nach dem Laden der Seite
+            window.onload = function () {
+                animate();
+            }
+
+            // Mausinteraktion für leichten 3D-Effekt
+            document.addEventListener('mousemove', (event) => {
+                const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+
+                pointLightRed.position.x = mouseX * 10;
+                pointLightRed.position.y = mouseY * 10;
+                
+                camera.position.x = mouseX * 0.2;
+                camera.position.y = mouseY * 0.2;
+            });
+        });
+    </script>
+
+</body>
+</html>
